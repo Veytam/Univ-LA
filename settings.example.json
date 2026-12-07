@@ -1,0 +1,1 @@
+{"provider":"openai","model":"gpt-4o-mini","alwaysOnTop":true,"apiKey":"ENTER_ONLY_IN_APP","vault":".local/keys.enc (AES-256-GCM; password required)"}

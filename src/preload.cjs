@@ -1,0 +1,3 @@
+const {contextBridge,ipcRenderer,webUtils}=require('electron');
+const invoke=channel=>(...args)=>ipcRenderer.invoke(channel,...args).then(r=>{if(!r.ok)throw Error(r.error);return r.data;});
+contextBridge.exposeInMainWorld('ae',{init:invoke('init'),context:invoke('context'),pick:invoke('files:pick'),drop:files=>invoke('files:add')(Array.from(files).map(f=>webUtils.getPathForFile(f))),remove:invoke('files:remove'),settings:invoke('settings'),saveKey:invoke('keys:save'),unlock:invoke('keys:unlock'),lock:invoke('keys:lock'),plan:invoke('plan'),execute:invoke('execute'),recover:invoke('recover')});
